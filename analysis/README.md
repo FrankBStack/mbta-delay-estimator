@@ -55,7 +55,8 @@ gzip -dc data/visits_window2.csv.gz | awk -F, 'NR == 1 || $1 == "arrival"' | gzi
 ```
 
 `analyze.py` is unchanged; the export leaves out November 11, which `analyze.py` would otherwise count as a
-weekday. `november.py` runs H4, H5, H4b and H5b and the coverage report.
+weekday. `november.py` runs H4, H5, H4b and H5b, H7 and its secondary versions, the Holm correction across H4,
+H5 and H7, and the coverage report.
 
 ## Method, in brief
 
@@ -395,3 +396,22 @@ Known limits, fixed here so they are not found afterwards: buses report about ev
 understated by about that much at every stop alike, and a stop shorter than the gap between reports can be logged
 as a pass. A comparison of lateness between consecutive timepoints of a trip in the MBTA's record may be added as
 an exploratory side check; it is not fixed here.
+
+## Standing-time code (fixed 2026-11-29, before the replication window was exported)
+
+`november.py` now runs H7. It was tested only on October 14-19 arrivals with made-up standing times and a gap
+planted at income-flagged stops, which it recovered; H4, H5 and the coverage report came out identical to the
+code of tag `capstone-code-2026-11-17`. The test above leaves these choices open; they are fixed here:
+
+- A visit is at a timepoint if its stop time in that day's timetable version has a `checkpoint_id`. A logged
+  arrival with no departure time is left out and counted in the printed summary.
+- The gap's two parts: the share of visits logged as arrivals (the bus stopped), and mean standing seconds over
+  arrivals only.
+- A stop's opposite-flag neighbor is the nearest stop of the other flag, by straight-line distance between stop
+  coordinates, among stops with 100 or more weekday visits, as in `checks_cross_street.py`.
+- Every secondary version uses the income criterion, except the two other criteria, and is computed both within
+  route x direction x position and across all stops; the main version's across-all-stops row is the unadjusted
+  secondary. Each version's 1,000 draws start afresh from seed 20261119.
+- Bootstrap p-values are twice the smaller share of draws on either side of zero, as in `checks.py`. The Holm
+  correction is across H4 and H5 (income criterion, unadjusted) and H7 (income criterion, within route and
+  position), in `table_tests.csv`. H4 and H5 keep their own draws (seed 20261110).
