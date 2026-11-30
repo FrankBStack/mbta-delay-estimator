@@ -417,3 +417,35 @@ code of tag `capstone-code-2026-11-17`. The test above leaves these choices open
 - Bootstrap p-values are twice the smaller share of draws on either side of zero, as in `checks.py`. The Holm
   correction is across H4 and H5 (income criterion, unadjusted) and H7 (income criterion, within route and
   position), in `table_tests.csv`. H4 and H5 keep their own draws (seed 20261110).
+
+## November replication: result (run 2026-11-29)
+
+Run once, with the code of tag `capstone-code-2026-11-29`, on the export of 2026-11-29: 8,158,631 visits on every
+day of the window but November 11, with 57,685 positions on October 30 and 31 filled from the archived timetable
+and none left without one. H4, H5 and H7 use 6,726,302 weekday visits on 19 days (18.7% passes), all matched to
+that day's timetable. Every trip and stop in the export is in the October trip and stop files that `analyze.py`
+reads.
+
+- **H4: not supported.** Income criterion, timetable-run trips: 10.6% of buses at flagged stops left more than
+  60 s early against 9.8% at other stops, +0.8 points (95% interval -0.7 to +2.5).
+- **H5: not supported.** Income criterion, headway-run trips: 16.3% long gaps against 15.5%, +0.8 points (-0.5 to
+  +2.1).
+- **H7: not supported, and a gap of 3 s or more is ruled out.** Within route x direction x position, buses stood
+  +0.1 s per visit longer at income-flagged stops (-1.2 to +1.5).
+- Holm-adjusted p across the three: H4 0.63, H5 0.61, H7 0.83.
+
+Secondary, not tests:
+
+- H4b +1.0 point (+0.3 to +1.6); H5b +0.1 (-0.1 to +0.4).
+- H7 across all stops: 18.0 s per visit at income-flagged stops against 14.0 s, +4.0 s (+2.6 to +5.2), of which
+  the bus stopping more often (84.6% of visits against 78.0%) is the larger part. Within route and position: state
+  minority criterion +2.4 s (+1.2 to +3.5), federal rule +1.2 (-0.3 to +2.6). Every other version of H7 lies
+  between -1.3 and +1.3 s within route and position, with intervals that include zero.
+- The eight primary comparisons (`checks.py`, arrivals and passes): none significant after Holm. The smallest
+  adjusted p is 0.096, for within-route prediction error under the income criterion, +1.4 s (+0.3 to +2.4;
+  October +1.5). Arrivals only: the same comparison is smallest, adjusted p 0.14.
+- Across all stops, counting passes moves the lateness gaps by under half a point: income -0.4 points with passes,
+  -0.7 without; state minority +1.9 and +1.7; federal rule -0.1 and -0.2. Route against route, federal rule:
+  lateness +0.5 points (-3.4 to +4.5), prediction error +5.1 s (+1.3 to +9.3; October +3.7, -0.0 to +7.5).
+- Coverage of scheduled stop visits on trips that ran, income criterion: flagged stops 84.0% arrival, 13.3% pass,
+  2.7% neither; other stops 76.1%, 19.4%, 4.5%. Scheduled visits on trips with no logged visit: 1.0% and 1.1%.
