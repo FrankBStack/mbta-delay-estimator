@@ -51,6 +51,8 @@ ssh opc@<server> 'cd /opt/tracker && docker compose exec -T db psql -q -U tracke
 gzip -dc data/visits_window2.csv.gz | awk -F, 'NR == 1 || $1 == "arrival"' | gzip > data/arrivals_window2.csv.gz
 .venv/bin/python analyze.py data/visits_window2.csv.gz output/window2_main          # arrivals and passes
 .venv/bin/python analyze.py data/arrivals_window2.csv.gz output/window2_arrivals   # arrivals only
+.venv/bin/python checks.py data/visits_window2.csv.gz output/window2_main           # the eight primary tests, with Holm
+.venv/bin/python checks.py data/arrivals_window2.csv.gz output/window2_arrivals
 .venv/bin/python november.py data/visits_window2.csv.gz output/window2 2026-10-26 2026-11-20 2026-11-11
 ```
 
