@@ -437,8 +437,9 @@ reads.
 Secondary, not tests:
 
 - H4b +1.0 point (+0.3 to +1.6); H5b +0.1 (-0.1 to +0.4).
-- H7 across all stops: 18.0 s per visit at income-flagged stops against 14.0 s, +4.0 s (+2.6 to +5.2), of which
-  the bus stopping more often (84.6% of visits against 78.0%) is the larger part. Within route and position: state
+- H7 across all stops: 18.0 s per visit at income-flagged stops against 14.0 s, +4.0 s (+2.6 to +5.2), about two
+  thirds from longer stops when the bus stopped (21.3 s against 18.0 s) and a third from stopping more often
+  (84.6% of visits against 78.0%). Within route and position: state
   minority criterion +2.4 s (+1.2 to +3.5), federal rule +1.2 (-0.3 to +2.6). Every other version of H7 lies
   between -1.3 and +1.3 s within route and position, with intervals that include zero.
 - The eight primary comparisons (`checks.py`, arrivals and passes): none significant after Holm. The smallest
@@ -446,6 +447,6 @@ Secondary, not tests:
   October +1.5). Arrivals only: the same comparison is smallest, adjusted p 0.14.
 - Across all stops, counting passes moves the lateness gaps by under half a point: income -0.4 points with passes,
   -0.7 without; state minority +1.9 and +1.7; federal rule -0.1 and -0.2. Route against route, federal rule:
-  lateness +0.5 points (-3.4 to +4.5), prediction error +5.1 s (+1.3 to +9.3; October +3.7, -0.0 to +7.5).
+  lateness +0.5 points (-3.4 to +4.5), prediction error +5.1 s (+1.3 to +9.3; October +3.7, -0.04 to +7.5).
 - Coverage of scheduled stop visits on trips that ran, income criterion: flagged stops 84.0% arrival, 13.3% pass,
   2.7% neither; other stops 76.1%, 19.4%, 4.5%. Scheduled visits on trips with no logged visit: 1.0% and 1.1%.
